@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV Hazırla | Peşəkar CV Platforması</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080f20;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    background: rgba(8,15,32,.85);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    color: #5b91ff;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-buttons button {
+    padding: 12px 23px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.login-btn {
+    background: transparent;
+    color: white;
+    border: 1px solid #53617d;
+}
+
+.register-btn {
+    background: #3979f6;
+    color: white;
+    border: none;
+}
+
+.nav-buttons button:hover {
+    transform: translateY(-2px);
+    opacity: .85;
+}
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 75px 10%;
+    background:
+    radial-gradient(circle at 80% 45%, #1a3670 0%, transparent 35%),
+    linear-gradient(135deg, #080f20, #101d3a);
+}
+
+.hero-content {
+    max-width: 560px;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(58,122,255,.15);
+    border: 1px solid rgba(91,145,255,.3);
+    color: #83aaff;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #6095ff;
+}
+
+.hero p {
+    color: #aab8d3;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+.main-btn {
+    display: inline-block;
+    padding: 17px 30px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #3479ff, #7355ff);
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(55,105,255,.25);
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(55,105,255,.4);
+}
+
+.hero-image {
+    width: 390px;
+    min-width: 300px;
+    background: rgba(255,255,255,.08);
+    padding: 22px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 18px;
+    transform: rotate(2deg);
+    box-shadow: 0 25px 70px rgba(0,0,0,.4);
+}
+
+.cv-paper {
+    background: white;
+    color: #24334b;
+    min-height: 430px;
+    padding: 28px;
+    border-radius: 5px;
+}
+
+.cv-top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e4eaf3;
+}
+
+.avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#3479ff,#9a73ff);
+}
+
+.cv-name {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.cv-job {
+    color: #718096;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.cv-section {
+    margin-top: 22px;
+}
+
+.cv-section h4 {
+    color: #3479ff;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.line {
+    height: 7px;
+    background: #e9edf4;
+    border-radius: 5px;
+    margin: 9px 0;
+}
+
+.line.short {
+    width: 60%;
+}
+
+.line.medium {
+    width: 80%;
+}
+
+.features {
+    padding: 65px 8%;
+    text-align: center;
+    background: #0c162c;
+}
+
+.features h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.features > p {
+    color: #9eacc6;
+    margin-bottom: 40px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.feature {
+    padding: 30px 22px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 15px;
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.feature h3 {
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.feature p {
+    color: #9eacc6;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #75839c;
+    background: #080f20;
+    font-size: 13px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.78);
+    backdrop-filter: blur(7px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 420px;
+    background: #111e38;
+    border: 1px solid #34476d;
+    padding: 35px;
+    border-radius: 18px;
+    position: relative;
+    animation: show .25s ease;
+    max-height: 95vh;
+    overflow-y: auto;
+}
+
+@keyframes show {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.close {
+    position: absolute;
+    right: 18px;
+    top: 15px;
+    color: #9eacc6;
+    font-size: 27px;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.modal-box h2 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.modal-subtitle {
+    text-align: center;
+    color: #9eacc6;
+    font-size: 13px;
+    margin-bottom: 27px;
+}
+
+.modal-box input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    background: #0a1429;
+    border: 1px solid #34476d;
+    border-radius: 9px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.modal-box input:focus {
+    border-color: #5794ff;
+}
+
+.modal-box input::placeholder {
+    color: #8492ad;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg,#2878ff,#754cff);
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.modal-footer {
+    text-align: center;
+    color: #aab5d0;
+    font-size: 13px;
+    margin-top: 22px;
+}
+
+.modal-footer span {
+    color: #70a0ff;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+@media(max-width:850px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 7%;
+    }
+
+    .hero-image {
+        width: min(390px,100%);
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:480px) {
+    header {
+        padding: 0 5%;
+        height: 75px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .nav-buttons {
+        gap: 7px;
+    }
+
+    .nav-buttons button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .modal-box {
+        padding: 30px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CV<span>Hazırla</span></div>
+
+    {% if user is not none %}
+         <div class="nav-buttons">
+        <a href="/profil"> <button class="login-btn">
+         Profilim
+        </button>
+        </a>
+             <a href="/exit">  <button class="login-btn">
+         Çıxış
+        </button>
+                 </a>
+    </div>
+    {% else %}
+     <div class="nav-buttons">
+        <button class="login-btn" onclick="openModal('loginModal')">
+            Daxil ol
+        </button>
+
+        <button class="register-btn" onclick="openModal('registerModal')">
+            Qeydiyyat
+        </button>
+    </div>
+
+    {% endif %}
+
+
+
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="tag">✦ Karyerana yeni başlanğıc ver</div>
+
+        <h1>
+            Peşəkar CV-ni <span>özün hazırla!</span>
+        </h1>
+
+        <p>
+            İş dünyasında ilk təəssürat çox vacibdir.
+            Özünə uyğun CV hazırla, bacarıqlarını nümayiş etdir
+            və yeni karyera imkanlarına bir addım daha yaxın ol.
+        </p>
+
+
+{% if user is not none %}
+    <!-- İstifadəçi varsa göstər -->
+    <a href="/profil"> <button class="main-btn">
+        Profilim
+    </button>
+    </a>
+{% else %}
+    <!-- İstifadəçi yoxdursa göstər -->
+    <button class="main-btn" onclick="openModal('registerModal')">
+        İndi qeydiyyatdan keç →
+    </button>
+{% endif %}
+
+
+
+    </div>
+
+    <div class="hero-image">
+        <div class="cv-paper">
+
+            <div class="cv-top">
+                <div class="avatar"></div>
+                <div>
+                    <div class="cv-name">AD SOYAD</div>
+                    <div class="cv-job">Peşəkar mütəxəssis</div>
+                </div>
+            </div>
+
+            <div class="cv-section">
+                <h4>HAQQIMDA</h4>
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line short"></div>
+            </div>
+
+            <div class="cv-section">
+                <h4>İŞ TƏCRÜBƏSİ</h4>
+                <div class="line medium"></div>
+                <div class="line"></div>
+                <div class="line short"></div>
+            </div>
+
+            <div class="cv-section">
+                <h4>TƏHSİL</h4>
+                <div class="line medium"></div>
+                <div class="line short"></div>
+            </div>
+
+            <div class="cv-section">
+                <h4>BACARIQLAR</h4>
+                <div class="line"></div>
+                <div class="line medium"></div>
+                <div class="line short"></div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<section class="features">
+
+    <h2>Niyə CVHazırla?</h2>
+
+    <p>Peşəkar CV hazırlamaq artıq daha asandır.</p>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <div class="feature-icon">📄</div>
+            <h3>Peşəkar CV</h3>
+            <p>Öz məlumatlarını daxil edərək səliqəli və peşəkar CV hazırla.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Sadə və sürətli</h3>
+            <p>Asan istifadə olunan sistem vasitəsilə CV-ni rahatlıqla yarat.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🎯</div>
+            <h3>Karyera imkanları</h3>
+            <p>Bacarıq və təcrübəni daha yaxşı təqdim edərək iş imkanlarını dəyərləndir.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 CVHazırla | Bütün hüquqlar qorunur.
+</footer>
+
+
+<!-- QEYDIYYAT MODALI -->
+
+<div class="modal" id="registerModal" onclick="outsideClose(event,'registerModal')">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="closeModal('registerModal')">×</button>
+
+        <h2>Hesab yarat</h2>
+        <p class="modal-subtitle">CV hazırlamağa indi başla!</p>
+
+        <form method="post" action="/register">
+
+            <input type="text" name="username"
+                   placeholder="Ad və soyad" required>
+
+            <input type="email" name="email"
+                   placeholder="E-poçt ünvanı" required>
+
+            <input type="password" name="password"
+                   placeholder="Şifrə" required>
+
+            <input type="password" name="repassword"
+                   placeholder="Şifrəni təkrar daxil et" required>
+
+            <button type="submit" class="submit-btn">
+                Qeydiyyatdan keç
+            </button>
+
+        </form>
+
+        <div class="modal-footer">
+            Artıq hesabın var?
+            <span onclick="switchModal('registerModal','loginModal')">
+                Daxil ol
+            </span>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- LOGIN MODALI -->
+
+<div class="modal" id="loginModal" onclick="outsideClose(event,'loginModal')">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="closeModal('loginModal')">×</button>
+
+        <h2>Xoş gəlmisən!</h2>
+        <p class="modal-subtitle">Hesabına daxil ol və davam et.</p>
+
+        <form method="post" action="/login">
+
+            <input type="text" name="username"
+                   placeholder="İstifadəçi adı və ya e-poçt" required>
+
+            <input type="password" name="password"
+                   placeholder="Şifrə" required>
+
+            <button type="submit" class="submit-btn">
+                Daxil ol
+            </button>
+
+        </form>
+
+        <div class="modal-footer">
+            Hesabın yoxdur?
+            <span onclick="switchModal('loginModal','registerModal')">
+                Qeydiyyatdan keç
+            </span>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+function openModal(id) {
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function switchModal(oldId, newId) {
+    closeModal(oldId);
+    openModal(newId);
+}
+
+function outsideClose(event, id) {
+    if (event.target.id === id) {
+        closeModal(id);
+    }
+}
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        document.querySelectorAll('.modal.active').forEach(function(modal) {
+            closeModal(modal.id);
+        });
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,826 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profilim | CVHazırla</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080f20;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    background: rgba(8,15,32,.95);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    color: #5b91ff;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-buttons a {
+    padding: 12px 23px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: white;
+    border: 1px solid #53617d;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.nav-buttons a:hover {
+    background: #3979f6;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 55px auto;
+    padding: 0 20px;
+}
+
+.page-title {
+    margin-bottom: 30px;
+}
+
+.page-title h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.page-title h1 span {
+    color: #6095ff;
+}
+
+.page-title p {
+    color: #9eacc6;
+    font-size: 15px;
+}
+
+.profile-box {
+    background: #111e38;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 17px;
+    padding: 35px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.2);
+}
+
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    margin-bottom: 30px;
+}
+
+.avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#3479ff,#9a73ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.profile-top h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.profile-top p {
+    color: #9eacc6;
+    font-size: 13px;
+}
+
+.form-title {
+    font-size: 19px;
+    margin-bottom: 22px;
+    color: #82aaff;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #c5d1e7;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    background: #0a1429;
+    border: 1px solid #34476d;
+    border-radius: 9px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.form-group input:focus {
+    border-color: #5794ff;
+    box-shadow: 0 0 10px rgba(87,148,255,.12);
+}
+
+.form-group input::placeholder {
+    color: #8492ad;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+/* TƏHSİL VƏ İŞ BÖLMƏLƏRİ */
+
+.work-section {
+    margin-top: 35px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.work-row {
+    margin-bottom: 18px;
+}
+
+.work-input-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.work-input-row input {
+    flex: 1;
+    min-width: 150px;
+}
+
+.add-work-btn {
+    padding: 13px 22px;
+    background: rgba(55,121,255,.12);
+    border: 1px dashed #5794ff;
+    border-radius: 9px;
+    color: #82aaff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.add-work-btn:hover {
+    background: #3979f6;
+    color: white;
+    border-color: #3979f6;
+}
+
+.remove-work-btn {
+    padding: 15px 18px;
+    background: rgba(255,70,70,.1);
+    border: 1px solid rgba(255,70,70,.3);
+    border-radius: 9px;
+    color: #ff7777;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.remove-work-btn:hover {
+    background: #d83c3c;
+    color: white;
+}
+
+/* ƏSAS DÜYMƏLƏR */
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.save-btn {
+    padding: 15px 30px;
+    background: linear-gradient(90deg,#2878ff,#754cff);
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.save-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(55,105,255,.3);
+}
+
+.back-btn {
+    padding: 15px 25px;
+    background: transparent;
+    border: 1px solid #53617d;
+    border-radius: 9px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-btn:hover {
+    background: rgba(255,255,255,.07);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #75839c;
+    font-size: 13px;
+    margin-top: 50px;
+}
+
+@media(max-width:650px) {
+    header {
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .nav-buttons a {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .container {
+        margin: 35px auto;
+    }
+
+    .profile-box {
+        padding: 22px 17px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .save-btn, .back-btn {
+        text-align: center;
+        width: 100%;
+    }
+
+    .add-work-btn {
+        width: 100%;
+    }
+
+    .work-input-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .work-input-row input {
+        width: 100%;
+    }
+
+    .remove-work-btn {
+        padding: 15px 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CV<span>Hazırla</span></div>
+
+    <div class="nav-buttons">
+        <a href="/">Ana səhifə</a>
+        <a href="/exit">Çıxış</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="page-title">
+        <h1>Şəxsi <span>profilim</span></h1>
+        <p>CV hazırlamaq üçün şəxsi məlumatlarını daxil et və yenilə.</p>
+    </div>
+
+    <div class="profile-box">
+
+        <div class="profile-top">
+            <div class="avatar">👤</div>
+
+            <div>
+                <h2>Profil məlumatları</h2>
+                <p>Şəxsi və təhsil məlumatlarını burada idarə edə bilərsən.</p>
+            </div>
+        </div>
+
+        <form method="POST" action="/profile">
+
+            <!-- ŞƏXSİ MƏLUMATLAR -->
+
+            <h3 class="form-title">Şəxsi məlumatlar</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Ad və soyad</label>
+                    <input type="text" name="ad"
+                           placeholder="Adınızı və soyadınızı daxil edin"
+                           value="{{ user[1] }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>E-poçt ünvanı</label>
+                    <input type="email" name="email"
+                           placeholder="example@gmail.com"
+                           value="{{ user[2] }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Telefon</label>
+                    <input type="tel" name="telefon"
+                           placeholder="+994 XX XXX XX XX"
+                           value="{{ user[3] }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Doğum tarixi</label>
+                    <input type="date" name="dogum_tarixi"
+                           value="{{ user[4] }}">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Ünvan</label>
+                    <input type="text" name="unvan"
+                           placeholder="Yaşadığınız ünvan"
+                           value="{{ user[7] }}">
+                </div>
+
+            </div>
+
+            <!-- TƏHSİL VƏ BACARIQLAR -->
+
+            <h3 class="form-title" style="margin-top:35px;">
+                Təhsil və bacarıqlar
+            </h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Bilik və bacarıqlar</label>
+                    <input type="text" name="bilik"
+                           placeholder="Python, HTML, CSS..."
+                           value="{{ user[5] }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Bildiyiniz dillər</label>
+                    <input type="text" name="diller"
+                           placeholder="Azərbaycan, İngilis, Rus...">
+                </div>
+
+            </div>
+
+            <!-- TƏHSİL BÖLMƏSİ -->
+
+            <div class="work-section">
+
+                <h3 class="form-title">
+                    Təhsil məlumatları
+                </h3>
+
+                <div id="tehsil_yerleri">
+
+                    <div class="form-group work-row">
+
+                        <label for="tehsil_mues_1">
+                            1. Təhsil müəssisəsi
+                        </label>
+
+                        <div class="work-input-row">
+
+                            <input type="text"
+                                   name="tehsil_mues_1"
+                                   id="tehsil_mues_1"
+                                   placeholder="Məktəb, kollec və ya universitet">
+
+                            <input type="text"
+                                   name="tehsil_ixtisas_1"
+                                   id="tehsil_ixtisas_1"
+                                   placeholder="İxtisas">
+
+                            <input type="date"
+                                   name="tehsil_tarix1_1"
+                                   id="tehsil_tarix1_1"
+                                   title="Başlama tarixi">
+
+                            <input type="date"
+                                   name="tehsil_tarix2_1"
+                                   id="tehsil_tarix2_1"
+                                   title="Bitmə tarixi">
+
+                            <button type="button"
+                                    class="remove-work-btn"
+                                    onclick="tehsilSil(this)">
+                                Sil
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <input type="hidden"
+                       id="tehsil_sayi"
+                       name="tehsil_sayi"
+                       value="1">
+
+                <button type="button"
+                        class="add-work-btn"
+                        onclick="tehsilElaveEt()">
+
+                    + Təhsil əlavə et
+
+                </button>
+
+            </div>
+
+            <!-- İŞ TƏCRÜBƏSİ -->
+
+            <div class="work-section">
+
+                <h3 class="form-title">
+                    İş təcrübəsi
+                </h3>
+
+                <div id="is_yerleri">
+
+                    <div class="form-group work-row">
+
+                        <label for="is_yeri1">
+                            1. İş yeri
+                        </label>
+
+                        <div class="work-input-row">
+
+                            <input type="text"
+                                   name="is_yeri1"
+                                   id="is_yeri1"
+                                   placeholder="İş yerinin adını daxil edin">
+
+                            <input type="date"
+                                   name="is_yeri_tarix1_1"
+                                   id="is_yeri_tarix1_1"
+                                   title="Başlama tarixi">
+
+                            <input type="date"
+                                   name="is_yeri_tarix2_1"
+                                   id="is_yeri_tarix2_1"
+                                   title="Bitmə tarixi">
+
+                            <button type="button"
+                                    class="remove-work-btn"
+                                    onclick="isYeriSil(this)">
+                                Sil
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <input type="hidden"
+                       id="is_yeri_sayi"
+                       name="is_yeri_sayi"
+                       value="1">
+
+                <button type="button"
+                        class="add-work-btn"
+                        onclick="isYeriElaveEt()">
+
+                    + İş yeri əlavə et
+
+                </button>
+
+            </div>
+
+            <!-- MƏLUMATLARI YADDA SAXLA -->
+
+            <div class="buttons">
+
+                <button type="submit" class="save-btn">
+                    Məlumatları yadda saxla
+                </button>
+
+                <a href="/" class="back-btn">
+                    Ana səhifəyə qayıt
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 CVHazırla | Bütün hüquqlar qorunur.
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* TƏHSİL ƏLAVƏ ETMƏ */
+
+function tehsilElaveEt() {
+
+    const container = document.getElementById("tehsil_yerleri");
+
+    const say = container.querySelectorAll(".work-row").length + 1;
+
+    const div = document.createElement("div");
+
+    div.className = "form-group work-row";
+
+    div.innerHTML = `
+        <label for="tehsil_mues_${say}">
+            ${say}. Təhsil müəssisəsi
+        </label>
+
+        <div class="work-input-row">
+
+            <input type="text"
+                   name="tehsil_mues_${say}"
+                   id="tehsil_mues_${say}"
+                   placeholder="Məktəb, kollec və ya universitet">
+
+            <input type="text"
+                   name="tehsil_ixtisas_${say}"
+                   id="tehsil_ixtisas_${say}"
+                   placeholder="İxtisas">
+
+            <input type="date"
+                   name="tehsil_tarix1_${say}"
+                   id="tehsil_tarix1_${say}"
+                   title="Başlama tarixi">
+
+            <input type="date"
+                   name="tehsil_tarix2_${say}"
+                   id="tehsil_tarix2_${say}"
+                   title="Bitmə tarixi">
+
+            <button type="button"
+                    class="remove-work-btn"
+                    onclick="tehsilSil(this)">
+                Sil
+            </button>
+
+        </div>
+    `;
+
+    container.appendChild(div);
+
+    tehsilSayiniYenile();
+
+    div.querySelector("input").focus();
+}
+
+
+/* TƏHSİL SİL */
+
+function tehsilSil(button) {
+
+    const container = document.getElementById("tehsil_yerleri");
+
+    const rows = container.querySelectorAll(".work-row");
+
+    if (rows.length <= 1) {
+        alert("Ən azı bir təhsil bölməsi qalmalıdır.");
+        return;
+    }
+
+    button.closest(".work-row").remove();
+
+    tehsilNomreleriniYenile();
+}
+
+
+/* TƏHSİL NÖMRƏLƏRİNİ YENİLƏ */
+
+function tehsilNomreleriniYenile() {
+
+    const rows = document.querySelectorAll("#tehsil_yerleri .work-row");
+
+    rows.forEach((row, index) => {
+
+        const say = index + 1;
+
+        row.querySelector("label").textContent =
+            say + ". Təhsil müəssisəsi";
+
+        row.querySelector("label").htmlFor =
+            "tehsil_mues_" + say;
+
+        const inputs = row.querySelectorAll("input");
+
+        inputs[0].name = "tehsil_mues_" + say;
+        inputs[0].id = "tehsil_mues_" + say;
+
+        inputs[1].name = "tehsil_ixtisas_" + say;
+        inputs[1].id = "tehsil_ixtisas_" + say;
+
+        inputs[2].name = "tehsil_tarix1_" + say;
+        inputs[2].id = "tehsil_tarix1_" + say;
+
+        inputs[3].name = "tehsil_tarix2_" + say;
+        inputs[3].id = "tehsil_tarix2_" + say;
+
+    });
+
+    tehsilSayiniYenile();
+}
+
+
+/* TƏHSİL SAYINI YENİLƏ */
+
+function tehsilSayiniYenile() {
+
+    const say = document.querySelectorAll(
+        "#tehsil_yerleri .work-row"
+    ).length;
+
+    document.getElementById("tehsil_sayi").value = say;
+}
+
+
+/* İŞ YERİ ƏLAVƏ ET */
+
+function isYeriElaveEt() {
+
+    const container = document.getElementById("is_yerleri");
+
+    const say = container.querySelectorAll(".work-row").length + 1;
+
+    const div = document.createElement("div");
+
+    div.className = "form-group work-row";
+
+    div.innerHTML = `
+        <label for="is_yeri${say}">
+            ${say}. İş yeri
+        </label>
+
+        <div class="work-input-row">
+
+            <input type="text"
+                   name="is_yeri${say}"
+                   id="is_yeri${say}"
+                   placeholder="İş yerinin adını daxil edin">
+
+            <input type="date"
+                   name="is_yeri_tarix1_${say}"
+                   id="is_yeri_tarix1_${say}"
+                   title="Başlama tarixi">
+
+            <input type="date"
+                   name="is_yeri_tarix2_${say}"
+                   id="is_yeri_tarix2_${say}"
+                   title="Bitmə tarixi">
+
+            <button type="button"
+                    class="remove-work-btn"
+                    onclick="isYeriSil(this)">
+                Sil
+            </button>
+
+        </div>
+    `;
+
+    container.appendChild(div);
+
+    isYeriSayiniYenile();
+
+    div.querySelector("input").focus();
+}
+
+
+/* İŞ YERİ SİL */
+
+function isYeriSil(button) {
+
+    const container = document.getElementById("is_yerleri");
+
+    const rows = container.querySelectorAll(".work-row");
+
+    if (rows.length <= 1) {
+        alert("Ən azı bir iş yeri bölməsi qalmalıdır.");
+        return;
+    }
+
+    button.closest(".work-row").remove();
+
+    isYeriNomreleriniYenile();
+}
+
+
+/* İŞ YERİ NÖMRƏLƏRİNİ YENİLƏ */
+
+function isYeriNomreleriniYenile() {
+
+    const rows = document.querySelectorAll("#is_yerleri .work-row");
+
+    rows.forEach((row, index) => {
+
+        const say = index + 1;
+
+        row.querySelector("label").textContent =
+            say + ". İş yeri";
+
+        row.querySelector("label").htmlFor =
+            "is_yeri" + say;
+
+        const inputs = row.querySelectorAll("input");
+
+        inputs[0].name = "is_yeri" + say;
+        inputs[0].id = "is_yeri" + say;
+
+        inputs[1].name = "is_yeri_tarix1_" + say;
+        inputs[1].id = "is_yeri_tarix1_" + say;
+
+        inputs[2].name = "is_yeri_tarix2_" + say;
+        inputs[2].id = "is_yeri_tarix2_" + say;
+
+    });
+
+    isYeriSayiniYenile();
+}
+
+
+/* İŞ YERİ SAYINI YENİLƏ */
+
+function isYeriSayiniYenile() {
+
+    const say = document.querySelectorAll(
+        "#is_yerleri .work-row"
+    ).length;
+
+    document.getElementById("is_yeri_sayi").value = say;
+}
+
+</script>
+
+</body>
+</html>

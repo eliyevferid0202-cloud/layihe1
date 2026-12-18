@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Əməliyyat uğurla tamamlandı</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at 50% 30%, #1a3670 0%, transparent 45%),
+        linear-gradient(135deg, #080f20, #14234a, #243b70);
+}
+
+.success-card {
+    width: 100%;
+    max-width: 490px;
+    padding: 50px 35px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 22px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+
+.success-icon {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: rgba(40, 210, 130, 0.12);
+    color: #36df9b;
+    border: 2px solid rgba(54,223,155,0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 52px;
+    font-weight: bold;
+    margin: 0 auto 28px;
+    box-shadow: 0 0 35px rgba(54,223,155,0.12);
+}
+
+h1 {
+    color: white;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.message {
+    color: #aab8d3;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: block;
+    background: linear-gradient(90deg, #2878ff, #754cff);
+    color: white;
+    text-decoration: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 7px 25px rgba(60,100,255,0.2);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(80,110,255,0.4);
+}
+
+.footer {
+    margin-top: 30px;
+    color: #8292b2;
+    font-size: 13px;
+}
+
+@media(max-width: 480px) {
+    .success-card {
+        padding: 40px 22px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="success-card">
+
+    <div class="success-icon">✓</div>
+
+    <h1>Uğurla tamamlandı!</h1>
+
+    <p class="message">
+        Təbrik edirik! Qeydiyyatınız uğurla tamamlandı.
+        Artıq platformamızın imkanlarından istifadə edə,
+        öz peşəkar CV-nizi hazırlaya bilərsiniz.
+    </p>
+
+    <a href="/" class="btn">
+        Ana səhifəyə keç →
+    </a>
+
+    <div class="footer">
+        CV Hazırla | Karyerana yeni başlanğıc ver!
+    </div>
+
+</div>
+
+</body>
+</html>

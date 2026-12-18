@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional CV</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #e9edf3;
+    color: #202a39;
+    padding: 45px 15px;
+}
+
+.cv {
+    max-width: 1000px;
+    min-height: 1100px;
+    margin: auto;
+    background: white;
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    box-shadow: 0 25px 70px rgba(22,35,55,.13);
+    overflow: hidden;
+}
+
+/* SOL TƏRƏF */
+
+.sidebar {
+    background: #172338;
+    color: white;
+    padding: 55px 35px;
+}
+
+.logo {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #91a8c9;
+    font-weight: 700;
+    margin-bottom: 65px;
+}
+
+.avatar {
+    width: 105px;
+    height: 105px;
+    border: 2px solid #7288a8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: #b5c8e3;
+    background: #263a56;
+    margin-bottom: 25px;
+}
+
+.sidebar-title {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #91a8c9;
+    font-weight: 700;
+    margin: 38px 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #35445b;
+}
+
+.contact-item {
+    display: flex;
+    gap: 13px;
+    margin-bottom: 19px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #d0d9e7;
+    overflow-wrap: anywhere;
+}
+
+.contact-item i {
+    color: #8eadd6;
+    margin-top: 3px;
+    width: 15px;
+}
+
+.sidebar-text {
+    font-size: 12px;
+    line-height: 2;
+    color: #d0d9e7;
+    overflow-wrap: anywhere;
+}
+
+/* SAĞ TƏRƏF */
+
+.content {
+    padding: 75px 60px;
+}
+
+.top-label {
+    font-size: 11px;
+    color: #7588a4;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.name {
+    font-size: 42px;
+    font-weight: 800;
+    color: #172338;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.line {
+    width: 65px;
+    height: 5px;
+    background: #7894ba;
+    margin: 25px 0 45px;
+    border-radius: 5px;
+}
+
+.intro {
+    font-size: 14px;
+    line-height: 2;
+    color: #66758a;
+    margin-bottom: 50px;
+}
+
+.section {
+    margin-bottom: 45px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-number {
+    font-size: 12px;
+    color: #8da4c4;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #172338;
+}
+
+.section-line {
+    flex: 1;
+    height: 1px;
+    background: #e2e7ee;
+}
+
+.info-card {
+    padding: 0 0 0 20px;
+    border-left: 2px solid #c2d0e2;
+    margin-left: 5px;
+}
+
+.info-card h3 {
+    font-size: 15px;
+    color: #26364e;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    font-size: 13px;
+    color: #748197;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill {
+    padding: 11px 15px;
+    background: #f1f4f8;
+    color: #3e526f;
+    font-size: 12px;
+    border-radius: 5px;
+}
+
+.footer {
+    margin-top: 90px;
+    padding-top: 20px;
+    border-top: 1px solid #e4e8ee;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a0aabb;
+}
+
+/* DÜYMƏ */
+
+.actions {
+    max-width: 1000px;
+    margin: 25px auto;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.actions button {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 7px;
+    background: #172338;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.actions button:hover {
+    background: #354e70;
+    transform: translateY(-2px);
+}
+
+@media(max-width: 750px) {
+    .cv {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        padding: 35px;
+    }
+
+    .logo {
+        margin-bottom: 35px;
+    }
+
+    .content {
+        padding: 40px 30px;
+    }
+
+    .name {
+        font-size: 32px;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body {
+        padding: 0;
+        background: white;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .cv {
+        width: 210mm;
+        min-height: 297mm;
+        box-shadow: none;
+        margin: 0;
+    }
+
+    .actions {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+{% if user %}
+
+<div class="cv">
+
+    <aside class="sidebar">
+
+        <div class="logo">PERSONAL PROFILE</div>
+
+        <div class="avatar">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        <div class="sidebar-title">ƏLAQƏ MƏLUMATLARI</div>
+
+        <div class="contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>{{ user[2] or 'Email əlavə edilməyib' }}</span>
+        </div>
+
+        <div class="contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>{{ user[3] or 'Telefon əlavə edilməyib' }}</span>
+        </div>
+
+        <div class="contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>{{ user[8] or 'Ünvan əlavə edilməyib' }}</span>
+        </div>
+
+        <div class="sidebar-title">ŞƏXSİ MƏLUMATLAR</div>
+
+        <div class="contact-item">
+            <i class="fa-solid fa-calendar"></i>
+            <span>{{ user[4] or 'Doğum tarixi yoxdur' }}</span>
+        </div>
+
+        <div class="sidebar-title">DİLLƏR</div>
+        {% for i in diller %}
+        <h1>
+             {{ i }}
+        </h1>
+        {% endfor %}
+
+    </aside>
+
+    <main class="content">
+
+        <div class="top-label">CURRICULUM VITAE</div>
+
+        <h1 class="name">
+            {{ user[1] or 'AD SOYAD' }}
+        </h1>
+
+        <div class="line"></div>
+
+        <p class="intro">
+            Professional inkişafına önəm verən, yeni biliklər
+            qazanmağa və öz bacarıqlarını inkişaf etdirməyə
+            daim hazır olan namizəd.
+        </p>
+
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="section-number">01</span>
+                <h2>TƏHSİL</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="info-card">
+                <h3>Təhsil müəssisəsi</h3>
+                <p>
+                    {{ user[7] or 'Təhsil məlumatı əlavə edilməyib' }}
+                </p>
+            </div>
+
+        </section>
+
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="section-number">02</span>
+                <h2>BACARIQLAR</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="skill-list">
+                {% if user[5] %}
+                    {% for skill in user[5].split(',') %}
+                        <span class="skill">{{ skill.strip() }}</span>
+                    {% endfor %}
+                {% else %}
+                    <span class="skill">Bacarıq əlavə edilməyib</span>
+                {% endif %}
+            </div>
+
+        </section>
+
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="section-number">03</span>
+                <h2>HAQQIMDA</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="info-card">
+                <h3>Şəxsi profil</h3>
+                <p>
+                    Məsuliyyətli, məqsədyönlü və inkişaf etməyə
+                    həvəsli biriyəm. Komanda ilə işləməyə,
+                    yeni təcrübələr qazanmağa və qarşıma qoyduğum
+                    məqsədlərə çatmağa önəm verirəm.
+                </p>
+            </div>
+
+        </section>
+
+        <div class="footer">
+            PROFESSIONAL PROFILE • CV
+        </div>
+
+    </main>
+
+</div>
+
+<div class="actions">
+    <button onclick="window.print()">
+        <i class="fa-solid fa-file-pdf"></i>
+        PDF KİMİ SAXLA
+    </button>
+
+    <button onclick="window.location.href='/profil'">
+        <i class="fa-solid fa-pen"></i>
+        REDAKTƏ ET
+    </button>
+</div>
+
+{% else %}
+
+<div style="text-align:center;padding:80px;">
+    <h2>CV məlumatları tapılmadı</h2>
+    <p>Əvvəlcə profil məlumatlarını doldurun.</p>
+    <br>
+    <a href="/profil">Profilə keç</a>
+</div>
+
+{% endif %}
+
+</body>
+</html>
