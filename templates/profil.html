@@ -169,8 +169,6 @@ header {
     grid-column: span 2;
 }
 
-/* TƏHSİL VƏ İŞ BÖLMƏLƏRİ */
-
 .work-section {
     margin-top: 35px;
     padding-top: 30px;
@@ -226,8 +224,6 @@ header {
     background: #d83c3c;
     color: white;
 }
-
-/* ƏSAS DÜYMƏLƏR */
 
 .buttons {
     display: flex;
@@ -364,50 +360,51 @@ footer {
 
         <form method="POST" action="/profile">
 
-            <!-- ŞƏXSİ MƏLUMATLAR -->
-
             <h3 class="form-title">Şəxsi məlumatlar</h3>
 
             <div class="form-grid">
 
                 <div class="form-group">
                     <label>Ad və soyad</label>
-                    <input type="text" name="ad"
+                    <input type="text"
+                           name="ad"
                            placeholder="Adınızı və soyadınızı daxil edin"
-                           value="{{ user[1] }}"
+                           value="{{ user[1] if user else '' }}"
                            required>
                 </div>
 
                 <div class="form-group">
                     <label>E-poçt ünvanı</label>
-                    <input type="email" name="email"
+                    <input type="email"
+                           name="email"
                            placeholder="example@gmail.com"
-                           value="{{ user[2] }}">
+                           value="{{ user[2] if user else '' }}">
                 </div>
 
                 <div class="form-group">
                     <label>Telefon</label>
-                    <input type="tel" name="telefon"
+                    <input type="tel"
+                           name="telefon"
                            placeholder="+994 XX XXX XX XX"
-                           value="{{ user[3] }}">
+                           value="{{ user[3] if user else '' }}">
                 </div>
 
                 <div class="form-group">
                     <label>Doğum tarixi</label>
-                    <input type="date" name="dogum_tarixi"
-                           value="{{ user[4] }}">
+                    <input type="date"
+                           name="dogum_tarixi"
+                           value="{{ user[4] if user and user[4] else '' }}">
                 </div>
 
                 <div class="form-group full-width">
                     <label>Ünvan</label>
-                    <input type="text" name="unvan"
+                    <input type="text"
+                           name="unvan"
                            placeholder="Yaşadığınız ünvan"
-                           value="{{ user[7] }}">
+                           value="{{ user[7] if user else '' }}">
                 </div>
 
             </div>
-
-            <!-- TƏHSİL VƏ BACARIQLAR -->
 
             <h3 class="form-title" style="margin-top:35px;">
                 Təhsil və bacarıqlar
@@ -417,15 +414,18 @@ footer {
 
                 <div class="form-group">
                     <label>Bilik və bacarıqlar</label>
-                    <input type="text" name="bilik"
+                    <input type="text"
+                           name="bilik"
                            placeholder="Python, HTML, CSS..."
-                           value="{{ user[5] }}">
+                           value="{{ user[5] if user else '' }}">
                 </div>
 
                 <div class="form-group">
                     <label>Bildiyiniz dillər</label>
-                    <input type="text" name="diller"
-                           placeholder="Azərbaycan, İngilis, Rus...">
+                    <input type="text"
+                           name="diller"
+                           placeholder="Azərbaycan, İngilis, Rus..."
+                           value="{{ user[8] if user and user[8] else '' }}">
                 </div>
 
             </div>
@@ -434,63 +434,97 @@ footer {
 
             <div class="work-section">
 
-                <h3 class="form-title">
-                    Təhsil məlumatları
-                </h3>
+                <h3 class="form-title">Təhsil məlumatları</h3>
 
                 <div id="tehsil_yerleri">
 
-                    <div class="form-group work-row">
+                    {% if tehsil %}
 
-                        <label for="tehsil_mues_1">
-                            1. Təhsil müəssisəsi
-                        </label>
+                        {% for t in tehsil %}
 
-                        <div class="work-input-row">
+                        <div class="form-group work-row">
 
-                            <input type="text"
-                                   name="tehsil_mues_1"
-                                   id="tehsil_mues_1"
-                                   placeholder="Məktəb, kollec və ya universitet">
+                            <label>{{ loop.index }}. Təhsil müəssisəsi</label>
 
-                            <input type="text"
-                                   name="tehsil_ixtisas_1"
-                                   id="tehsil_ixtisas_1"
-                                   placeholder="İxtisas">
+                            <div class="work-input-row">
 
-                            <input type="date"
-                                   name="tehsil_tarix1_1"
-                                   id="tehsil_tarix1_1"
-                                   title="Başlama tarixi">
+                                <input type="text"
+                                       name="tehsil_mues_{{ loop.index }}"
+                                       value="{{ t[1] or '' }}"
+                                       placeholder="Məktəb, kollec və ya universitet">
 
-                            <input type="date"
-                                   name="tehsil_tarix2_1"
-                                   id="tehsil_tarix2_1"
-                                   title="Bitmə tarixi">
+                                <input type="text"
+                                       name="tehsil_ixtisas_{{ loop.index }}"
+                                       value="{{ t[2] or '' }}"
+                                       placeholder="İxtisas">
 
-                            <button type="button"
-                                    class="remove-work-btn"
-                                    onclick="tehsilSil(this)">
-                                Sil
-                            </button>
+                                <input type="date"
+                                       name="tehsil_tarix1_{{ loop.index }}"
+                                       value="{{ t[3] if t[3] else '' }}"
+                                       title="Başlama tarixi">
 
+                                <input type="date"
+                                       name="tehsil_tarix2_{{ loop.index }}"
+                                       value="{{ t[4] if t[4] else '' }}"
+                                       title="Bitmə tarixi">
+
+                                <button type="button"
+                                        class="remove-work-btn"
+                                        onclick="tehsilSil(this)">
+                                    Sil
+                                </button>
+
+                            </div>
                         </div>
 
-                    </div>
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="form-group work-row">
+
+                            <label>1. Təhsil müəssisəsi</label>
+
+                            <div class="work-input-row">
+
+                                <input type="text"
+                                       name="tehsil_mues_1"
+                                       placeholder="Məktəb, kollec və ya universitet">
+
+                                <input type="text"
+                                       name="tehsil_ixtisas_1"
+                                       placeholder="İxtisas">
+
+                                <input type="date"
+                                       name="tehsil_tarix1_1"
+                                       title="Başlama tarixi">
+
+                                <input type="date"
+                                       name="tehsil_tarix2_1"
+                                       title="Bitmə tarixi">
+
+                                <button type="button"
+                                        class="remove-work-btn"
+                                        onclick="tehsilSil(this)">
+                                    Sil
+                                </button>
+
+                            </div>
+                        </div>
+
+                    {% endif %}
 
                 </div>
 
                 <input type="hidden"
                        id="tehsil_sayi"
                        name="tehsil_sayi"
-                       value="1">
+                       value="{{ tehsil|length if tehsil else 1 }}">
 
                 <button type="button"
                         class="add-work-btn"
                         onclick="tehsilElaveEt()">
-
                     + Təhsil əlavə et
-
                 </button>
 
             </div>
@@ -499,63 +533,91 @@ footer {
 
             <div class="work-section">
 
-                <h3 class="form-title">
-                    İş təcrübəsi
-                </h3>
+                <h3 class="form-title">İş təcrübəsi</h3>
 
                 <div id="is_yerleri">
 
-                    <div class="form-group work-row">
+                    {% if works %}
 
-                        <label for="is_yeri1">
-                            1. İş yeri
-                        </label>
+                        {% for i in works %}
 
-                        <div class="work-input-row">
+                        <div class="form-group work-row">
 
-                            <input type="text"
-                                   name="is_yeri1"
-                                   id="is_yeri1"
-                                   placeholder="İş yerinin adını daxil edin">
+                            <label>{{ loop.index }}. İş yeri</label>
 
-                            <input type="date"
-                                   name="is_yeri_tarix1_1"
-                                   id="is_yeri_tarix1_1"
-                                   title="Başlama tarixi">
+                            <div class="work-input-row">
 
-                            <input type="date"
-                                   name="is_yeri_tarix2_1"
-                                   id="is_yeri_tarix2_1"
-                                   title="Bitmə tarixi">
+                                <input type="text"
+                                       name="is_yeri{{ loop.index }}"
+                                       value="{{ i[1] or '' }}"
+                                       placeholder="İş yerinin adını daxil edin">
 
-                            <button type="button"
-                                    class="remove-work-btn"
-                                    onclick="isYeriSil(this)">
-                                Sil
-                            </button>
+                                <input type="date"
+                                       name="is_yeri_tarix1_{{ loop.index }}"
+                                       value="{{ i[2] if i[2] else '' }}"
+                                       title="Başlama tarixi">
 
+                                <input type="date"
+                                       name="is_yeri_tarix2_{{ loop.index }}"
+                                       value="{{ i[3] if i[3] else '' }}"
+                                       title="Bitmə tarixi">
+
+                                <button type="button"
+                                        class="remove-work-btn"
+                                        onclick="isYeriSil(this)">
+                                    Sil
+                                </button>
+
+                            </div>
                         </div>
 
-                    </div>
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="form-group work-row">
+
+                            <label>1. İş yeri</label>
+
+                            <div class="work-input-row">
+
+                                <input type="text"
+                                       name="is_yeri1"
+                                       placeholder="İş yerinin adını daxil edin">
+
+                                <input type="date"
+                                       name="is_yeri_tarix1_1"
+                                       title="Başlama tarixi">
+
+                                <input type="date"
+                                       name="is_yeri_tarix2_1"
+                                       title="Bitmə tarixi">
+
+                                <button type="button"
+                                        class="remove-work-btn"
+                                        onclick="isYeriSil(this)">
+                                    Sil
+                                </button>
+
+                            </div>
+                        </div>
+
+                    {% endif %}
 
                 </div>
 
                 <input type="hidden"
                        id="is_yeri_sayi"
                        name="is_yeri_sayi"
-                       value="1">
+                       value="{{ works|length if works else 1 }}">
 
                 <button type="button"
                         class="add-work-btn"
                         onclick="isYeriElaveEt()">
-
                     + İş yeri əlavə et
-
                 </button>
 
             </div>
-
-            <!-- MƏLUMATLARI YADDA SAXLA -->
 
             <div class="buttons">
 
@@ -579,47 +641,37 @@ footer {
     © 2026 CVHazırla | Bütün hüquqlar qorunur.
 </footer>
 
-<!-- JAVASCRIPT -->
-
 <script>
 
-/* TƏHSİL ƏLAVƏ ETMƏ */
+// TƏHSİL ƏLAVƏ ET
 
 function tehsilElaveEt() {
 
     const container = document.getElementById("tehsil_yerleri");
-
     const say = container.querySelectorAll(".work-row").length + 1;
 
     const div = document.createElement("div");
-
     div.className = "form-group work-row";
 
     div.innerHTML = `
-        <label for="tehsil_mues_${say}">
-            ${say}. Təhsil müəssisəsi
-        </label>
+        <label>${say}. Təhsil müəssisəsi</label>
 
         <div class="work-input-row">
 
             <input type="text"
                    name="tehsil_mues_${say}"
-                   id="tehsil_mues_${say}"
                    placeholder="Məktəb, kollec və ya universitet">
 
             <input type="text"
                    name="tehsil_ixtisas_${say}"
-                   id="tehsil_ixtisas_${say}"
                    placeholder="İxtisas">
 
             <input type="date"
                    name="tehsil_tarix1_${say}"
-                   id="tehsil_tarix1_${say}"
                    title="Başlama tarixi">
 
             <input type="date"
                    name="tehsil_tarix2_${say}"
-                   id="tehsil_tarix2_${say}"
                    title="Bitmə tarixi">
 
             <button type="button"
@@ -632,19 +684,16 @@ function tehsilElaveEt() {
     `;
 
     container.appendChild(div);
-
-    tehsilSayiniYenile();
-
+    tehsilNomreleriniYenile();
     div.querySelector("input").focus();
 }
 
 
-/* TƏHSİL SİL */
+// TƏHSİL SİL
 
 function tehsilSil(button) {
 
     const container = document.getElementById("tehsil_yerleri");
-
     const rows = container.querySelectorAll(".work-row");
 
     if (rows.length <= 1) {
@@ -653,16 +702,17 @@ function tehsilSil(button) {
     }
 
     button.closest(".work-row").remove();
-
     tehsilNomreleriniYenile();
 }
 
 
-/* TƏHSİL NÖMRƏLƏRİNİ YENİLƏ */
+// TƏHSİL NÖMRƏLƏRİNİ YENİLƏ
 
 function tehsilNomreleriniYenile() {
 
-    const rows = document.querySelectorAll("#tehsil_yerleri .work-row");
+    const rows = document.querySelectorAll(
+        "#tehsil_yerleri .work-row"
+    );
 
     rows.forEach((row, index) => {
 
@@ -671,73 +721,44 @@ function tehsilNomreleriniYenile() {
         row.querySelector("label").textContent =
             say + ". Təhsil müəssisəsi";
 
-        row.querySelector("label").htmlFor =
-            "tehsil_mues_" + say;
-
         const inputs = row.querySelectorAll("input");
 
         inputs[0].name = "tehsil_mues_" + say;
-        inputs[0].id = "tehsil_mues_" + say;
-
         inputs[1].name = "tehsil_ixtisas_" + say;
-        inputs[1].id = "tehsil_ixtisas_" + say;
-
         inputs[2].name = "tehsil_tarix1_" + say;
-        inputs[2].id = "tehsil_tarix1_" + say;
-
         inputs[3].name = "tehsil_tarix2_" + say;
-        inputs[3].id = "tehsil_tarix2_" + say;
 
     });
 
-    tehsilSayiniYenile();
+    document.getElementById("tehsil_sayi").value = rows.length;
 }
 
 
-/* TƏHSİL SAYINI YENİLƏ */
-
-function tehsilSayiniYenile() {
-
-    const say = document.querySelectorAll(
-        "#tehsil_yerleri .work-row"
-    ).length;
-
-    document.getElementById("tehsil_sayi").value = say;
-}
-
-
-/* İŞ YERİ ƏLAVƏ ET */
+// İŞ YERİ ƏLAVƏ ET
 
 function isYeriElaveEt() {
 
     const container = document.getElementById("is_yerleri");
-
     const say = container.querySelectorAll(".work-row").length + 1;
 
     const div = document.createElement("div");
-
     div.className = "form-group work-row";
 
     div.innerHTML = `
-        <label for="is_yeri${say}">
-            ${say}. İş yeri
-        </label>
+        <label>${say}. İş yeri</label>
 
         <div class="work-input-row">
 
             <input type="text"
                    name="is_yeri${say}"
-                   id="is_yeri${say}"
                    placeholder="İş yerinin adını daxil edin">
 
             <input type="date"
                    name="is_yeri_tarix1_${say}"
-                   id="is_yeri_tarix1_${say}"
                    title="Başlama tarixi">
 
             <input type="date"
                    name="is_yeri_tarix2_${say}"
-                   id="is_yeri_tarix2_${say}"
                    title="Bitmə tarixi">
 
             <button type="button"
@@ -750,19 +771,16 @@ function isYeriElaveEt() {
     `;
 
     container.appendChild(div);
-
-    isYeriSayiniYenile();
-
+    isYeriNomreleriniYenile();
     div.querySelector("input").focus();
 }
 
 
-/* İŞ YERİ SİL */
+// İŞ YERİ SİL
 
 function isYeriSil(button) {
 
     const container = document.getElementById("is_yerleri");
-
     const rows = container.querySelectorAll(".work-row");
 
     if (rows.length <= 1) {
@@ -771,16 +789,17 @@ function isYeriSil(button) {
     }
 
     button.closest(".work-row").remove();
-
     isYeriNomreleriniYenile();
 }
 
 
-/* İŞ YERİ NÖMRƏLƏRİNİ YENİLƏ */
+// İŞ YERİ NÖMRƏLƏRİNİ YENİLƏ
 
 function isYeriNomreleriniYenile() {
 
-    const rows = document.querySelectorAll("#is_yerleri .work-row");
+    const rows = document.querySelectorAll(
+        "#is_yerleri .work-row"
+    );
 
     rows.forEach((row, index) => {
 
@@ -789,35 +808,15 @@ function isYeriNomreleriniYenile() {
         row.querySelector("label").textContent =
             say + ". İş yeri";
 
-        row.querySelector("label").htmlFor =
-            "is_yeri" + say;
-
         const inputs = row.querySelectorAll("input");
 
         inputs[0].name = "is_yeri" + say;
-        inputs[0].id = "is_yeri" + say;
-
         inputs[1].name = "is_yeri_tarix1_" + say;
-        inputs[1].id = "is_yeri_tarix1_" + say;
-
         inputs[2].name = "is_yeri_tarix2_" + say;
-        inputs[2].id = "is_yeri_tarix2_" + say;
 
     });
 
-    isYeriSayiniYenile();
-}
-
-
-/* İŞ YERİ SAYINI YENİLƏ */
-
-function isYeriSayiniYenile() {
-
-    const say = document.querySelectorAll(
-        "#is_yerleri .work-row"
-    ).length;
-
-    document.getElementById("is_yeri_sayi").value = say;
+    document.getElementById("is_yeri_sayi").value = rows.length;
 }
 
 </script>

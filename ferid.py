@@ -31,10 +31,19 @@ def profil():
     )
     a = cursor.fetchone()
 
+
+
+    cursor.execute("select * from is_yerleri where user_id=%s",(session['username'],))
+    b = cursor.fetchall()
+
+    cursor.execute("select * from tehsil_yerleri where user_id=%s", (session['username'],))
+    c = cursor.fetchall()
+
     cursor.close()
     conn.close()
 
-    return render_template("profil.html", user=a)
+    return render_template("profil.html", user=a,works=b,tehsil=c)
+
 
 
 @app.route('/cv1')
